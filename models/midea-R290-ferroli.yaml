@@ -63,7 +63,7 @@ esphome:
   name_add_mac_suffix: true
   project:
     name: "${devicename}.${description}"
-    version: 10.0.0
+    version: 10.1.1
 
 esp32:
   board: esp32dev
@@ -490,12 +490,10 @@ sensor:
     address: 0xa
     value_type: U_WORD
     unit_of_measurement: hr
-
     filters:
       - lambda: |-
           if (x < 0 || x > 24) return {};
           return x;
-
   - platform: modbus_controller
     modbus_controller_id: "${devicename}"
     name: "Compressor Operating Frequency"
@@ -511,7 +509,6 @@ sensor:
       - lambda: |-
           if (x < 0 || x > 150) return {};
           return x;
-
   - platform: modbus_controller
     modbus_controller_id: "${devicename}"
     name: "Fan Speed"
@@ -525,7 +522,6 @@ sensor:
       - lambda: |-
           if (x < 0 || x > 3000) return {};
           return x;
-
   - platform: modbus_controller
     modbus_controller_id: "${devicename}"
     name: "PMV Openness"
@@ -554,7 +550,6 @@ sensor:
       - lambda: |-
           if (x < -200 || x > 200) return {};
           return x;
-
   - platform: modbus_controller
     modbus_controller_id: "${devicename}"
     name: "Water Outlet Temperature"
@@ -570,7 +565,6 @@ sensor:
       - lambda: |-
           if (x < -200 || x > 200) return {};
           return x;
-
   - platform: modbus_controller
     modbus_controller_id: "${devicename}"
     name: "Condenser Temperature T3"
@@ -586,7 +580,6 @@ sensor:
       - lambda: |-
           if (x < -200 || x > 200) return {};
           return x;
-
   - platform: modbus_controller
     modbus_controller_id: "${devicename}"
     name: "Outdoor Ambient Temperature"
@@ -602,7 +595,6 @@ sensor:
       - lambda: |-
           if (x < -100 || x > 100) return {};
           return x;
-
   - platform: modbus_controller
     modbus_controller_id: "${devicename}"
     name: "Discharge Temperature"
@@ -618,7 +610,6 @@ sensor:
       - lambda: |-
           if (x < -200 || x > 200) return {};
           return x;
-
   - platform: modbus_controller
     modbus_controller_id: "${devicename}"
     name: "Return Air Temperature"
@@ -645,7 +636,6 @@ sensor:
       - lambda: |-
           if (x < -200 || x > 200) return {};
           return x;
-
   - platform: modbus_controller
     modbus_controller_id: "${devicename}"
     name: "System Total Water Outlet Temperature T1B"
@@ -661,7 +651,6 @@ sensor:
       - lambda: |-
           if (x < -200 || x > 200) return {};
           return x;
-
   - platform: modbus_controller
     modbus_controller_id: "${devicename}"
     name: "Refrigerant Liquid Side Temperature T2"
@@ -677,7 +666,6 @@ sensor:
       - lambda: |-
           if (x < -200 || x > 200) return {};
           return x;
-
   - platform: modbus_controller
     modbus_controller_id: "${devicename}"
     name: "Refrigerant Gas Side Temperature T2B"
@@ -693,7 +681,6 @@ sensor:
       - lambda: |-
           if (x < -200 || x > 200) return {};
           return x;
-
   - platform: modbus_controller
     modbus_controller_id: "${devicename}"
     name: "Room Temperature Ta"
@@ -709,7 +696,6 @@ sensor:
       - lambda: |-
           if (x < -100 || x > 100) return {};
           return x;
-
   - platform: modbus_controller
     modbus_controller_id: "${devicename}"
     name: "Water Tank Temperature T5"
@@ -725,7 +711,6 @@ sensor:
       - lambda: |-
           if (x < -200 || x > 200) return {};
           return x;
-
   - platform: modbus_controller
     modbus_controller_id: "${devicename}"
     name: "Outdoor Unit High Pressure"
@@ -741,7 +726,6 @@ sensor:
       - lambda: |-
           if (x < -10000 || x > 10000) return {};
           return x;
-
   - platform: modbus_controller
     modbus_controller_id: "${devicename}"
     name: "Outdoor Unit Low Pressure"
@@ -757,7 +741,6 @@ sensor:
       - lambda: |-
           if (x < -10000 || x > 10000) return {};
           return x;
-
   - platform: modbus_controller
     modbus_controller_id: "${devicename}"
     name: "Outdoor Unit Current"
@@ -773,7 +756,6 @@ sensor:
       - lambda: |-
           if (x < 0 || x > 200) return {};
           return x;
-
   - platform: modbus_controller
     modbus_controller_id: "${devicename}"
     name: "Outdoor Unit Voltage"
@@ -789,11 +771,10 @@ sensor:
       - lambda: |-
           if (x < 0 || x > 10000) return {};
           return x;
-
   - platform: modbus_controller
     modbus_controller_id: "${devicename}"
-    name: "Tbt1"
-    id: "${devicename}_tbt1"
+    name: "Buffer tank temperature top"
+    id: "${devicename}_buffer_tank_temperature_top_tbt1"
     icon: mdi:thermometer
     unit_of_measurement: "°C"
     device_class: "temperature"
@@ -805,11 +786,10 @@ sensor:
       - lambda: |-
           if (x < -200 || x > 200) return {};
           return x;
-
   - platform: modbus_controller
     modbus_controller_id: "${devicename}"
-    name: "Tbt2"
-    id: "${devicename}_tbt2"
+    name: "Buffer tank temperature bottom"
+    id: "${devicename}_buffer_tank_temperature_bottom_tbt2"
     icon: mdi:thermometer
     unit_of_measurement: "°C"
     device_class: "temperature"
@@ -821,7 +801,6 @@ sensor:
       - lambda: |-
           if (x < -200 || x > 200) return {};
           return x;
-
   - platform: modbus_controller
     modbus_controller_id: "${devicename}"
     name: "Compressor Operation Time"
@@ -839,12 +818,11 @@ sensor:
     register_type: holding
     address: 0x7b
     value_type: U_WORD
-    unit_of_measurement: "kWh"
+    unit_of_measurement: "kW"
     filters:
       - lambda: |-
           if (x < 0 || x > 50) return {};
           return x;
-
   - platform: modbus_controller
     modbus_controller_id: "${devicename}"
     name: "Current Fault"
@@ -912,7 +890,6 @@ sensor:
       - lambda: |-
           if (x < 0 || x > 150) return {};
           return x;
-
   - platform: modbus_controller
     modbus_controller_id: "${devicename}"
     name: "DC Bus Current"
@@ -924,7 +901,9 @@ sensor:
     unit_of_measurement: A
     device_class: "current"
     state_class: "measurement"
+    accuracy_decimals: 1
     filters:
+      - multiply: 0.1
       - lambda: |-
           if (x < 0 || x > 200) return {};
           return x;
@@ -961,7 +940,6 @@ sensor:
       - lambda: |-
           if (x < -200 || x > 200) return {};
           return x;
-
   - platform: modbus_controller
     modbus_controller_id: "${devicename}"
     name: "Climate Curve T1S Calculated Value 1"
@@ -977,7 +955,6 @@ sensor:
       - lambda: |-
           if (x < -200 || x > 200) return {};
           return x;
-
   - platform: modbus_controller
     modbus_controller_id: "${devicename}"
     name: "Climate Curve T1S Calculated Value 2"
@@ -993,7 +970,6 @@ sensor:
       - lambda: |-
           if (x < -200 || x > 200) return {};
           return x;
-
   - platform: modbus_controller
     modbus_controller_id: "${devicename}"
     name: "Water Flow"
@@ -1023,7 +999,6 @@ sensor:
       - lambda: |-
           if (x < 0 || x > 50) return {};
           return x;
-
   - platform: modbus_controller
     modbus_controller_id: "${devicename}"
     name: "Ability Of Hydraulic Module"
@@ -1053,9 +1028,9 @@ sensor:
     state_class: "measurement"
     filters:
       - lambda: |-
-          if (x < -255 || x > 255) return {};
+          // 255 means no solar panel sensor is connected
+          if (x < -255 || x >= 255) return {};
           return x;
-
   - platform: modbus_controller
     modbus_controller_id: "${devicename}"
     name: "Electricity Consumption"
@@ -1105,7 +1080,6 @@ sensor:
       - lambda: |-
           if (x < -100 || x > 100) return {};
           return x;
-
   - platform: modbus_controller
     modbus_controller_id: "${devicename}"
     name: "Temperature Upper Limit Of T1S Cooling Zone 2"
@@ -1122,7 +1096,6 @@ sensor:
       - lambda: |-
           if (x < -100 || x > 100) return {};
           return x;
-
   - platform: modbus_controller
     modbus_controller_id: "${devicename}"
     name: "Temperature Lower Limit Of T1S Cooling Zone 1"
@@ -1163,7 +1136,6 @@ sensor:
       - lambda: |-
           if (x < -100 || x > 100) return {};
           return x;
-
   - platform: modbus_controller
     modbus_controller_id: "${devicename}"
     name: "Temperature Upper Limit Of T1S Heating Zone 2"
@@ -1180,7 +1152,6 @@ sensor:
       - lambda: |-
           if (x < -100 || x > 100) return {};
           return x;
-
   - platform: modbus_controller
     modbus_controller_id: "${devicename}"
     name: "Temperature Lower Limit Of T1S Heating Zone 1"
@@ -1246,7 +1217,6 @@ sensor:
       - lambda: |-
           if (x < -100 || x > 100) return {};
           return x;
-
   - platform: modbus_controller
     modbus_controller_id: "${devicename}"
     name: "Temperature Lower Limit Of Water Heating"
@@ -1262,7 +1232,6 @@ sensor:
       - lambda: |-
           if (x < -100 || x > 100) return {};
           return x;
-
   - platform: modbus_controller
     modbus_controller_id: "${devicename}"
     name: "Parameter Settings 1"
@@ -1289,6 +1258,7 @@ sensor:
       // Update the global var unmasked_value_register_211
       id(unmasked_value_register_211) = x;
       return x;
+
   - platform: template
     name: "T1S DHW"
     id: "${devicename}_t1s_dhw"
@@ -4745,7 +4715,7 @@ number:
     unit_of_measurement: min
     multiply: 2.0
     entity_category: config
-    min_value: 2.0
+    min_value: 0.5
     max_value: 20.0
     step: 0.5
 
@@ -5087,7 +5057,7 @@ text_sensor:
     entity_category: "diagnostic"
     lambda: |-
       if (id(${devicename}_operating_mode).state != "OFF") {
-        if (id(${devicename}_load_output_run).state) {
+        if (id(compressor_running).state) {
           // The heat pump is on
           if (id(${devicename}_status_bit_1_defrosting).state) {
             return {"Defrosting"};
@@ -5100,7 +5070,7 @@ text_sensor:
             return id(${devicename}_operating_mode).state;
           }
         } else {
-          // The heat pumps operating mode is on (not OFF), but is not "Heating", "Cooling", or "DHW".
+          // The heat pumps operating mode is on (not OFF), but the compressor is not running.
           // In this case the heat pump is Idle, which is for example the case when it is preparing for a DHW
           // run or between "Heating" sessions
           return {"Idle"};
@@ -5198,17 +5168,17 @@ text_sensor:
           - 1 -> Water flow fault(E8 displayed 3 times)
           - 2 -> Phase loss or neutral wire and live wire are connected reversely(only for three phase unit)
           - 3 -> Communication fault between controller and hydraulic module
-          - 4 -> Final outlet water temp. sensor(T1) fault
-          - 5 -> Water tank temp. sensor(T5) fault
+          - 4 -> Final outlet water temperature sensor(T1) fault
+          - 5 -> Water tank temperature sensor(T5) fault
           - 6 -> The condenser outlet refrigerant temperature sensor(T3) fault
           - 7 -> The ambient temperature sensor(T4) fault
-          - 8 -> Buffer tank up temp. sensor(Tbt1) fault
+          - 8 -> Buffer tank up temperature sensor(Tbt1) fault
           - 9 -> Water flow failure
-          - 10 -> Suction temp. sensor (Th) fault
-          - 11 -> Discharge temp. sensor (Tp) fault
-          - 12 -> Solar temp. sensor(Tsolar) fault
-          - 13 -> Buffer tank low temp. sensor(Tbt2) fault
-          - 14 -> Inlet water temp. sensor(Tw_in) malfunction
+          - 10 -> Suction temperature sensor (Th) fault
+          - 11 -> Discharge temperature sensor (Tp) fault
+          - 12 -> Solar temperature sensor(Tsolar) fault
+          - 13 -> Buffer tank low temperature sensor(Tbt2) fault
+          - 14 -> Inlet water temperature sensor(Tw_in) malfunction
           - 15 -> Hydraulic module EEprom failure
           - 20 -> Low pressure switch protection
           - 21 -> High pressure switch protection
@@ -5217,19 +5187,19 @@ text_sensor:
           - 25 -> |Tw_out - Tw_in| value too big protection
           - 26 -> Inverter module protection
           - 31 -> Anti-freeze mode
-          - 33 -> High temperature protection of refrigerant outlet temp. of condenser
+          - 33 -> High temperature protection of refrigerant outlet temperature of condenser
           - 38 -> Tw_out - Tw_in unusual protection
           - 39 -> Communication fault between main board PCB B and main control board of hydraulic module
           - 40 -> Communication fault between inverter module PCB A and main control board PCB B
-          - 41 -> Refrigerant liquid temp. sensor(T2) fault
-          - 42 -> Refrigerant gas temp. sensor(T2B) fault
+          - 41 -> Refrigerant liquid temperature sensor(T2) fault
+          - 42 -> Refrigerant gas temperature sensor(T2B) fault
           - 43 -> Three times P6(L0/L1) protection
           - 44 -> Room temo. sensor (Ta) fault
           - 45 -> DC fan motor fault
           - 46 -> Voltage protection
           - 47 -> Pressure sensor fault
-          - 48 -> Outlet water for zone 2 temp. sensor(Tw2) fault
-          - 49 -> Outlet water temp. sensor(Tw_out) fault
+          - 48 -> Outlet water for zone 2 temperature sensor(Tw2) fault
+          - 49 -> Outlet water temperature sensor(Tw_out) fault
           - 50 -> 3 times PP protection and Tw_out<7℃
           - 52 -> Communication fault between hydraulic module parallel
           - 53 -> Communication error between main board and thermostat transfer board
@@ -5497,7 +5467,7 @@ text_sensor:
     register_type: holding
     address: 0xC7
     lambda: |-
-      uint16_t value = modbus_controller::word_from_hex_str(x, 0);
+      uint16_t value = modbus::helpers::get_data<uint16_t>(data.data(), item->offset);
       switch (value) {
         case 0: return std::string("Off");
         case 2: return std::string("Cooling");
@@ -5508,17 +5478,15 @@ text_sensor:
       return x;
   - platform: modbus_controller
     modbus_controller_id: "${devicename}"
-    name: "MachineType"
-    id: "${devicename}_machinetype"
+    name: "Modbus Protocol Version"
+    id: "${devicename}_modbus_protocol_version"
+    icon: mdi:information
+    entity_category: "diagnostic"
     register_type: holding
     address: 0xBB
     lambda: |-
-      uint16_t value = modbus_controller::word_from_hex_str(x, 0);
-      switch (value) {
-        case 06: return std::string("A-R290");
-        default: return std::string("Unknown");
-      }
-      return x;
+      uint16_t value = modbus::helpers::get_data<uint16_t>(data.data(), item->offset);
+      return "V" + std::to_string(value / 10) + "." + std::to_string(value % 10);
   - platform: modbus_controller
     modbus_controller_id: "${devicename}"
     name: "Hydraulic Module Sub-Model"
@@ -5526,7 +5494,7 @@ text_sensor:
     register_type: holding
     address: 0xBE
     lambda: |-
-      uint16_t value = modbus_controller::word_from_hex_str(x, 0);
+      uint16_t value = modbus::helpers::get_data<uint16_t>(data.data(), item->offset);
       switch (value) {
         case 0: return std::string("R32-P");
         case 1: return std::string("Aqua");
